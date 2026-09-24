@@ -24,4 +24,34 @@ describe("googleSignInOptions", () => {
     expect(options.callbackURL).not.toBe("https://example.github.io/");
     expect(options.newUserCallbackURL).not.toBe("https://example.github.io/");
   });
+
+  it("returns feedback sign-ins to the feedback view", () => {
+    expect(
+      googleSignInOptions(
+        {
+          origin: "https://example.github.io",
+          search: "?view=feedback",
+        },
+        "/bird-id/",
+      ),
+    ).toEqual({
+      provider: "google",
+      callbackURL: "https://example.github.io/bird-id/?view=feedback",
+      newUserCallbackURL:
+        "https://example.github.io/bird-id/?view=feedback",
+      errorCallbackURL: "https://example.github.io/bird-id/?view=feedback",
+    });
+  });
+
+  it("does not propagate unknown views into auth callbacks", () => {
+    expect(
+      googleSignInOptions(
+        {
+          origin: "https://example.github.io",
+          search: "?view=admin",
+        },
+        "/bird-id/",
+      ).callbackURL,
+    ).toBe("https://example.github.io/bird-id/");
+  });
 });

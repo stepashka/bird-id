@@ -82,6 +82,7 @@ These are not “Neon was confusing.” These are things a competent Pages + man
 8. **Native share `text` concatenated onto the token.** Some OS copy actions join description + URL. Payloads are URL + optional title only.
 9. **First-time Google OAuth 404s at origin** if `newUserCallbackURL` is missing; returning users already used `callbackURL`.
 10. **Custom domains have three independent readiness gates:** DNS, TLS/Pages HTTPS, and the production branch's Neon Auth trusted-domain list. Passing the first two does not make OAuth ready. GitHub certificate issuance and the “Enforce HTTPS” control can also lag behind correct DNS.
+11. **Silent model removal in Neon AI Gateway (no deprecation notifications).** Between September and December 2026, Neon AI Gateway removed `gpt-5-mini` with no email, console banner, or deprecation warning. Production **Make it bird-like** calls silently started failing with `400 {"error":{"message":"unknown model \"gpt-5-mini\""}}` (surfaced to users as 502 while still burning daily attempts). Switched `NEON_IMAGE_MODEL` default to `gpt-5-4-mini`, which is active and supports `image_generation`. Neon should notify project owners before removing models currently called by deployed Functions (or expose deprecation windows / alerts).
 
 ## Timeline (compressed)
 
@@ -171,7 +172,7 @@ calls the Responses API `image_generation` tool through
 The **Make it bird-like** flow:
 
 - is available only to the owner of a `Not a bird` identification;
-- defaults to `NEON_IMAGE_MODEL=gpt-5-mini`;
+- defaults to `NEON_IMAGE_MODEL=gpt-5-4-mini` (updated from `gpt-5-mini` after Neon AI Gateway removed `gpt-5-mini` without notice);
 - preserves the source composition while adding bird traits;
 - allows an optional 200-character creative preference under fixed
   instructions;

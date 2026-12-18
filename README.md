@@ -27,7 +27,7 @@ Set:
 VITE_NEON_AUTH_URL=https://your-branch.neonauth.../neondb/auth
 VITE_NEON_FUNCTION_API_URL=https://your-branch-api.compute...
 NEON_AI_MODEL=gpt-5-4-mini
-NEON_IMAGE_MODEL=gpt-5-mini
+NEON_IMAGE_MODEL=gpt-5-4-mini
 ```
 
 Trust the Vite origin in Neon Auth:
@@ -66,7 +66,7 @@ Image generation uses the OpenAI Responses `image_generation` tool through
 
 Cost controls:
 
-- `NEON_IMAGE_MODEL` defaults to `gpt-5-mini`;
+- `NEON_IMAGE_MODEL` defaults to `gpt-5-4-mini`;
 - three image-tool invocations per user per UTC day, including paid failures;
 - one successful generated child per **Not a bird** source;
 - generated JPEGs stay private under `generated/` in the existing `birds`

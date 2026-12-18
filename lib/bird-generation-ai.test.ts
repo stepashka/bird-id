@@ -1,12 +1,17 @@
 import { describe, expect, it, vi } from "vitest";
 import {
   createBirdGenerator,
+  DEFAULT_IMAGE_MODEL,
   IMAGE_GENERATION_OPTIONS,
 } from "./bird-generation-ai";
 
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
 
 describe("createBirdGenerator", () => {
+  it("defaults image generation to an active Responses image-capable model", () => {
+    expect(DEFAULT_IMAGE_MODEL).toBe("gpt-5-4-mini");
+  });
+
   it("uses options accepted by Neon's gpt-image-2 tool", () => {
     expect(IMAGE_GENERATION_OPTIONS).not.toHaveProperty("inputFidelity");
     expect(IMAGE_GENERATION_OPTIONS).toMatchObject({

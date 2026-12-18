@@ -33,6 +33,8 @@ const FALLBACK_NAME = {
   scientificName: "Aves imaginaria",
 };
 
+export const DEFAULT_IMAGE_MODEL = "gpt-5-4-mini";
+
 export const IMAGE_GENERATION_OPTIONS = {
   outputFormat: "jpeg",
   outputCompression: 82,
@@ -71,7 +73,7 @@ async function editImageWithNeon(input: {
   prompt: string;
 }) {
   const result = streamText({
-    model: neon(process.env.NEON_IMAGE_MODEL || "gpt-5-mini"),
+    model: neon(process.env.NEON_IMAGE_MODEL || DEFAULT_IMAGE_MODEL),
     tools: {
       image_generation: neon.tools.imageGeneration(IMAGE_GENERATION_OPTIONS),
     },

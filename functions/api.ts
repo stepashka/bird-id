@@ -28,6 +28,7 @@ import {
   publishShare,
   revokePublishedShares,
 } from "../lib/share-publishing";
+import { createSchemaEnsurer } from "../lib/schema";
 import type { SharedIdentificationRow } from "../lib/sharing";
 import { renderSocialPreview } from "../lib/social-preview";
 import {
@@ -128,14 +129,44 @@ const birdSchema = z.object({
   evidence: z.array(z.string()).max(3).optional(),
 });
 
-let schemaReady: Promise<void> | null = null;
+const SCHEMA_CHECK_SQL = `
+SELECT
+  to_regclass('public.identifications') IS NOT NULL
+  AND to_regclass('public.bird_generation_attempts') IS NOT NULL
+  AND to_regclass('public.bird_generation_quota_overrides') IS NOT NULL
+  AND to_regclass('public.identification_shares') IS NOT NULL
+  AND to_regclass('public.feedback') IS NOT NULL
+  AND EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'identifications'
+      AND column_name = 'is_generated'
+  )
+  AND EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'identification_shares'
+      AND column_name = 'preview_key'
+  ) AS ready
+`;
 
-function ensureSchema() {
-  if (!schemaReady) {
-    schemaReady = pool.query(SCHEMA_SQL).then(() => undefined);
+const ensureSchema = createSchemaEnsurer(async () => {
+  const check = await pool.query<{ ready: boolean }>(SCHEMA_CHECK_SQL);
+  if (check.rows[0]?.ready) return;
+
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    await client.query("SELECT pg_advisory_xact_lock(hashtext('bird-id:schema'))");
+    await client.query(SCHEMA_SQL);
+    await client.query("COMMIT");
+  } catch (error) {
+    await rollback(client);
+    throw error;
+  } finally {
+    client.release();
   }
-  return schemaReady;
-}
+});
 
 async function userIdFromRequest(c: { req: { header: (name: string) => string | undefined } }) {
   return resolveUserId({

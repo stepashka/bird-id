@@ -247,5 +247,6 @@ function shareFailure(
   if (error instanceof AuthError) {
     return c.json({ error: error.message }, error.status);
   }
+  console.error(fallback, error);
   return c.json({ error: fallback }, 500);
 }

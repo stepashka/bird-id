@@ -2,7 +2,7 @@
 
 Photograph a bird, identify the species, and keep a private field log.
 
-This branch is a static React app designed for **GitHub Pages + Neon**:
+This is a static React app designed for **GitHub Pages + Neon**:
 
 ```text
 GitHub Pages ── Neon Auth JWT ──> Neon Function
@@ -30,12 +30,20 @@ NEON_AI_MODEL=gpt-5-4-mini
 NEON_IMAGE_MODEL=gpt-5-4-mini
 ```
 
-Trust the Vite origin in Neon Auth:
+Keep your Neon IDs in `.env.neon.local`, which Git ignores:
+
+```dotenv
+NEON_PROJECT_ID=your-project-id
+NEON_DEV_BRANCH_ID=your-dev-branch-id
+NEON_PRODUCTION_BRANCH_ID=your-production-branch-id
+```
+
+Load them with `source .env.neon.local`, then trust the Vite origin in Neon Auth:
 
 ```bash
 npx neon@latest neon-auth domain add http://127.0.0.1:5173 \
-  --project-id your-project-id \
-  --branch your-production-branch-id
+  --project-id "$NEON_PROJECT_ID" \
+  --branch "$NEON_DEV_BRANCH_ID"
 ```
 
 Then run:
@@ -109,8 +117,8 @@ WHERE user_id = '<user-id>';
 ```bash
 OWNER=$(git remote get-url origin | sed -E 's#.*github.com[:/]([^/]+)/.*#\1#')
 npx neon@latest neon-auth domain add "https://${OWNER}.github.io" \
-  --project-id your-project-id \
-  --branch your-production-branch-id
+  --project-id "$NEON_PROJECT_ID" \
+  --branch "$NEON_PRODUCTION_BRANCH_ID"
 ```
 
 GitHub project Pages uses `https://OWNER.github.io/REPOSITORY/`; Auth trusts
@@ -126,3 +134,12 @@ npm run build
 ```
 
 `dist/` is the complete static site deployed by GitHub Actions.
+
+## More documentation
+
+- [Neon setup notes](docs/NEON_SETUP_NOTES.md)
+- [Branching workflow](docs/BRANCHING_WORKFLOW.md)
+
+## License
+
+[MIT](LICENSE)

@@ -19,6 +19,10 @@
 /.vite/
 /.worktrees/
 
+# local agent notes
+/.remember/
+/.superpowers/
+
 # misc
 .DS_Store
 *.pem

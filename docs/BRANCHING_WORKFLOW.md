@@ -26,9 +26,7 @@ protected production.
 
 ## How to get there
 
-The existing `google-and-id-quality` branch
-(`your-dev-branch-id`) becomes `dev`: remove its TTL, rename it, and
-keep its current seeded users and sightings.
+Create `dev` once, with no expiry, and seed it with test users and sightings.
 
 For each feature:
 
@@ -48,12 +46,12 @@ For each feature:
 Do not point GitHub Pages at a feature branch. Merge reviewed code to Git
 `main`, run additive/idempotent schema changes against Neon `production`, and
 deploy the Function explicitly to `production`. Confirm the GitHub variables
-still reference `your-production-branch-id`.
+still reference the production branch.
 
 Before every production deploy, verify:
 
 - branch name: `production`;
-- branch id: `your-production-branch-id`;
+- branch id: matches your `NEON_PRODUCTION_BRANCH_ID`;
 - `protected: true`;
 - `expires_at: null`;
 - Pages Function URL contains that branch id.

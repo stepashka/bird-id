@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
+import { ForgotPasswordForm } from "@/components/forgot-password-form";
 import { googleSignInOptions } from "@/lib/google-auth";
 import { authClient } from "@/lib/neon-auth";
 
-type Mode = "sign-in" | "sign-up";
+type Mode = "sign-in" | "sign-up" | "forgot-password";
 type AuthPurpose = "identify" | "feedback";
 
 export function AuthPanel({
@@ -65,6 +66,10 @@ export function AuthPanel({
     }
   }
 
+  if (mode === "forgot-password") {
+    return <ForgotPasswordForm onBack={() => setMode("sign-in")} />;
+  }
+
   return (
     <section className="mt-10 max-w-lg border-t border-ink/20 pt-8">
       <h2 className="font-display text-4xl">
@@ -116,6 +121,19 @@ export function AuthPanel({
             className="border border-ink/30 bg-paper px-3 py-2.5"
           />
         </label>
+        {mode === "sign-in" ? (
+          <button
+            type="button"
+            disabled={busy}
+            className="justify-self-start text-dusk underline underline-offset-4"
+            onClick={() => {
+              setMode("forgot-password");
+              setError(null);
+            }}
+          >
+            Forgot password?
+          </button>
+        ) : null}
 
         {error ? (
           <p className="text-dusk" role="alert">

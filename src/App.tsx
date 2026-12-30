@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { SiteFooter } from "@/components/site-footer";
 import { HistoryPanel } from "@/components/history-panel";
 import { IdentifyPanel } from "@/components/identify-panel";
+import { ResetPasswordPage } from "@/components/reset-password-page";
 import { SharedIdentificationPage } from "@/components/shared-identification-page";
 import {
   appViewUrl,
@@ -12,11 +13,17 @@ import {
   type AppView,
 } from "@/lib/app-view";
 import { authClient } from "@/lib/neon-auth";
+import { readPasswordResetLink } from "@/lib/password-reset";
 import { readShareToken } from "@/lib/share-link";
 
 export default function App() {
+  // Read once: the reset page removes the token from the URL after loading.
+  const [resetLink] = useState(() =>
+    readPasswordResetLink(window.location.search),
+  );
   const shareToken = readShareToken(window.location.search);
   if (shareToken) return <SharedIdentificationPage token={shareToken} />;
+  if (resetLink) return <ResetPasswordPage link={resetLink} />;
   return <AuthenticatedApp />;
 }
 

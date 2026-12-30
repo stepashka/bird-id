@@ -33,6 +33,16 @@ branch. An account created on `dev` does not exist on `production`.
 - For Google sign-in, set `callbackURL`, `newUserCallbackURL` and
   `errorCallbackURL`. First-time users can otherwise land on the wrong page.
 - GitHub Pages has no server-side routing, so return links use query parameters.
+- Password reset links return to `/?view=reset-password` and last one hour. Turn on
+  session revocation for each Neon branch:
+
+  ```bash
+  npx neon@latest neon-auth config email-password update \
+    --revoke-sessions-on-password-reset \
+    --project-id "$NEON_PROJECT_ID" --branch "$NEON_DEV_BRANCH_ID"
+  ```
+
+- Neon's shared email sender is rate-limited. Use a custom sender for heavier traffic.
 
 ## AI Gateway
 

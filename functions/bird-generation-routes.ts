@@ -150,6 +150,11 @@ export function createBirdGenerationRoutes(
             RESERVATION_ERRORS.already_generated.status,
           );
         }
+        console.error("Bird generation failed", {
+          sourceIdentificationId,
+          attemptId: reservation.attemptId,
+          error: error instanceof Error ? error.message : String(error),
+        });
         return c.json(
           { error: "Couldn’t grow feathers this time. Try again." },
           502,
@@ -162,6 +167,10 @@ export function createBirdGenerationRoutes(
       if (error instanceof GenerationInputError) {
         return c.json({ error: error.message }, 400);
       }
+      console.error("Bird generation setup failed", {
+        sourceIdentificationId: c.req.param("id"),
+        error: error instanceof Error ? error.message : String(error),
+      });
       return c.json({ error: "Could not start the transformation." }, 500);
     }
   });
